@@ -537,7 +537,7 @@ if run:
 
         elif operation == "Invers (Matriks Identitas)":
             if A.shape[0] != A.shape[1]:
-         raise ValueError("Invers hanya dapat dihitung untuk matriks persegi.")
+                raise ValueError("Invers hanya dapat dihitung untuk matriks persegi.")
             det = float(np.linalg.det(A))
             if abs(det) < 1e-12:
                 raise ValueError("Matriks singular (determinan nol atau sangat kecil), sehingga tidak memiliki invers.")
