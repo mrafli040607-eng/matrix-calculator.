@@ -438,7 +438,9 @@ st.sidebar.caption("Mendukung ukuran hingga 100 × 100. Untuk matriks besar, tam
 # =========================================================
 # INPUT MATRIX
 # =========================================================
-col_a, col_b = st.columns(2 if need_b else 1, gap="large")
+input_columns = st.columns(2, gap="large") if need_b else st.columns(1, gap="large")
+col_a = input_columns[0]
+col_b = input_columns[1] if need_b else None
 
 with col_a:
     st.subheader("Matriks A")
@@ -733,3 +735,4 @@ st.markdown(
     "MatrixLab · Python + Streamlit · Untuk pembelajaran aljabar linear"
     "</div>",
     unsafe_allow_html=True,
+    )
